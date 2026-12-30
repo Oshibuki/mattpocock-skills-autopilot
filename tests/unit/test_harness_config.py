@@ -228,6 +228,19 @@ class CodexConfigTest(HarnessConfigTestCase):
             self.apply("codex")
         self.assertEqual(config.read_text(encoding="utf-8"), "[features\nbroken")
 
+    def test_invalid_table_is_rejected_without_tomllib(self):
+        import builtins
+
+        original_import = builtins.__import__
+
+        def without_tomllib(name, *args, **kwargs):
+            if name == "tomllib":
+                raise ImportError("Python 3.9 has no tomllib")
+            return original_import(name, *args, **kwargs)
+
+        with mock.patch("builtins.__import__", side_effect=without_tomllib):
+            self.test_invalid_toml_is_not_written()
+
 
 class CopyAndMarkdownConfigTest(HarnessConfigTestCase):
     def test_cursor_rule_is_copied_and_original_content_restored(self):

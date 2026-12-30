@@ -575,6 +575,14 @@ def _validate_toml(text, path):
     try:
         import tomllib
     except ImportError:
+        # Older Python versions have no standard-library TOML parser. Check
+        # table headers before the line editor can mistake them for root keys.
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("[") and not (
+                _TABLE_RE.match(line) or re.match(r"^\s*\[\[.+\]\]\s*(?:#.*)?$", line)
+            ):
+                raise StateError("refusing to write invalid TOML table header", path=str(path))
         return
     try:
         tomllib.loads(text)

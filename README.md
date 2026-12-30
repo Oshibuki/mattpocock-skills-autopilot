@@ -128,7 +128,7 @@ mattpocock-skills-autopilot/
 ├── adapters/                 # claude-code / codex / cursor / gemini / openhands 的接入说明与配置片段
 ├── scripts/                  # install.sh / validate_skills.py / validate_state.py / test_workflow.py
 ├── bin/                      # 仓库内开发用 amps、amps-agent
-├── tests/                    # unit / integration / recovery / safety / scenarios / v11（unittest，273 用例）
+├── tests/                    # unit / integration / recovery / safety / scenarios / v11（unittest，275 用例）
 ├── README.md / DESIGN.md / AGENTS.md / HANDOFF.md / CHANGELOG.md / LICENSE
 ```
 
@@ -188,16 +188,17 @@ mattpocock-skills-autopilot/
 ## 测试与校验
 
 ```bash
-python3 -m unittest discover -s tests -t .   # 全部 273 个测试（unit/integration/recovery/safety/scenarios/v11）
+python3 -m unittest discover -s tests -t .   # 全部 275 个测试（unit/integration/recovery/safety/scenarios/v11）
 python3 scripts/test_workflow.py             # 单条完整 feature 流程冒烟
 python3 scripts/validate_skills.py           # 校验 skills frontmatter / registry / 上游引用
 python3 scripts/test_opencode.py --output-dir /tmp/amps-opencode-run  # 已配置 OpenCode 的真实双票交付
 python3 scripts/validate_state.py <项目目录>  # 校验某项目 .amps/ 是否满足全部 JSON Schema
 ```
 
-当前为 273/273 通过，原 v1.1 基线为 245。评审整改新增 15 条回归覆盖真实多票改码、worktree 合并、
+当前为 275/275 通过，原 v1.1 基线为 245。评审整改新增 15 条回归覆盖真实多票改码、worktree 合并、
 完成前重验、L0 收尾及直接从 skill 提取命令的签名 Agent CLI 执行。OpenCode 验收迭代再新增 13 条，
 覆盖提示命令执行、失败日志、正式安装器、签名启动器和配置合并/卸载。
+发布验证另补 2 条 Python 3.9 兼容回归，覆盖无 tomllib 时的损坏表头拒绝和无 PYTHONSAFEPATH 时的模块导入保护。
 并发验收使用同时就绪的多进程和执行中信号。
 `tests/v11/` 覆盖证据生命周期、身份权限、
 Runtime 执行证据、恢复一致性、多进程攻击、源码复审修复与验收套件；详细映射见

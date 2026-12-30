@@ -78,6 +78,16 @@ class SourceReviewStep1Test(RuntimeTestCase):
 class SourceReviewStep2Test(RuntimeTestCase):
     """P1: sandbox hardening and final integrated version consistency."""
 
+    def test_python_module_is_protected_without_safepath_env_support(self):
+        from runtime import executor
+
+        (self.tmp / "unittest.py").write_text('raise SystemExit("HIJACKED_STDLIB")\n')
+        env = executor.build_child_env(self.tmp)
+        env.pop("PYTHONSAFEPATH")
+        result = executor.run_command([sys.executable, "-m", "unittest", "-h"], self.tmp, env)
+        self.assertEqual(result["exit_code"], 0)
+        self.assertNotIn(b"HIJACKED_STDLIB", result["stderr"])
+
     def test_python_m_module_cannot_be_hijacked_by_project_file(self):
         from runtime import executor
 

@@ -217,9 +217,14 @@ def run_command(argv, cwd, env, timeout=DEFAULT_TIMEOUT_SECONDS):
     """Execute an argv list with timeout and resource limits. Returns an execution dict."""
     started = util.now_utc()
     started_wall = time.monotonic()
+    command = list(argv)
+    program = os.path.basename(command[0])
+    if program in ("python", "python3") or program.startswith("python3."):
+        # -I also excludes cwd on Python 3.9/3.10, where PYTHONSAFEPATH is ignored.
+        command.insert(1, "-I")
     try:
         completed = subprocess.run(
-            list(argv),
+            command,
             cwd=str(cwd),
             env=env,
             shell=False,
