@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amps.local/schemas/human-queue.schema.json",
+  "title": "AMPS Human Queue Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "question",
+    "ticket_id",
+    "recommendation",
+    "options",
+    "status",
+    "created_by",
+    "created_at",
+    "resolved_at",
+    "resolution"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^H-[0-9]{2,}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 1 },
+    "ticket_id": { "type": ["string", "null"] },
+    "recommendation": { "type": ["string", "null"] },
+    "options": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+    "created_by": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string" },
+    "resolved_at": { "type": ["string", "null"] },
+    "resolution": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["answer", "decided_by", "at"],
+      "properties": {
+        "answer": { "type": "string", "minLength": 1 },
+        "decided_by": { "type": "string", "enum": ["user"] },
+        "at": { "type": "string" }
+      }
+    }
+  }
+}

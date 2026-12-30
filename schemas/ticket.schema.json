@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amps.local/schemas/ticket.schema.json",
+  "title": "AMPS Ticket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "acceptance",
+    "blocked_by",
+    "status",
+    "priority",
+    "claimed_by",
+    "lease",
+    "attempts",
+    "failures",
+    "last_failure",
+    "base_commit",
+    "result_commit",
+    "reviewed_commit",
+    "evidence_epoch",
+    "evidence_frozen",
+    "strategy_switch_required",
+    "worktree",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^T-[0-9]{3,}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^T-[0-9]{3,}$" }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "READY",
+        "IN_PROGRESS",
+        "IN_REVIEW",
+        "NEEDS_REPAIR",
+        "BLOCKED_HUMAN",
+        "PARKED",
+        "DONE",
+        "DROPPED"
+      ]
+    },
+    "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "claimed_by": { "type": ["string", "null"] },
+    "lease": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["agent", "acquired_at", "expires_at", "heartbeat_at"],
+      "properties": {
+        "agent": { "type": "string" },
+        "acquired_at": { "type": "string" },
+        "expires_at": { "type": "string" },
+        "heartbeat_at": { "type": "string" }
+      }
+    },
+    "attempts": { "type": "integer", "minimum": 0 },
+    "failures": { "type": "integer", "minimum": 0 },
+    "last_failure": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["type", "reason", "at"],
+      "properties": {
+        "type": { "type": "string" },
+        "reason": { "type": "string" },
+        "at": { "type": "string" }
+      }
+    },
+    "base_commit": { "type": ["string", "null"] },
+    "result_commit": { "type": ["string", "null"] },
+    "reviewed_commit": { "type": ["string", "null"] },
+    "evidence_epoch": { "type": "integer", "minimum": 0 },
+    "evidence_frozen": { "type": "boolean" },
+    "strategy_switch_required": { "type": "boolean" },
+    "worktree": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["path", "branch", "created_at"],
+      "properties": {
+        "path": { "type": "string" },
+        "branch": { "type": "string" },
+        "created_at": { "type": "string" }
+      }
+    },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

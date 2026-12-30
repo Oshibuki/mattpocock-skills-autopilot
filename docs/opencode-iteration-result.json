@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "resumed": false,
+  "project": "/tmp/amps-opencode-iteration-20261230-0330/catalog-export",
+  "stages": [
+    {
+      "stage": "planning",
+      "actor": "coord-1",
+      "role": "coordinator",
+      "returncode": 0,
+      "duration_seconds": 133.5,
+      "event_count": 71
+    },
+    {
+      "stage": "build-T-001",
+      "actor": "builder-1",
+      "role": "builder",
+      "returncode": 0,
+      "duration_seconds": 89.8,
+      "event_count": 56
+    },
+    {
+      "stage": "review-T-001",
+      "actor": "reviewer-1",
+      "role": "reviewer",
+      "returncode": 0,
+      "duration_seconds": 39.08,
+      "event_count": 30
+    },
+    {
+      "stage": "build-T-002",
+      "actor": "builder-1",
+      "role": "builder",
+      "returncode": 0,
+      "duration_seconds": 67.86,
+      "event_count": 75
+    },
+    {
+      "stage": "review-T-002",
+      "actor": "reviewer-1",
+      "role": "reviewer",
+      "returncode": 0,
+      "duration_seconds": 35.29,
+      "event_count": 51
+    },
+    {
+      "stage": "delivery",
+      "actor": "coord-1",
+      "role": "coordinator",
+      "returncode": 0,
+      "duration_seconds": 45.98,
+      "event_count": 63
+    }
+  ],
+  "phase": "DONE",
+  "tickets": [
+    {
+      "id": "T-001",
+      "title": "Implement export_rows and unit tests",
+      "status": "DONE",
+      "priority": 60,
+      "blocked_by": [],
+      "attempts": 1,
+      "failures": 0,
+      "claimed_by": "builder-1",
+      "lease_expires_at": null,
+      "strategy_switch_required": false
+    },
+    {
+      "id": "T-002",
+      "title": "Add module CLI and subprocess tests",
+      "status": "DONE",
+      "priority": 50,
+      "blocked_by": [
+        "T-001"
+      ],
+      "attempts": 1,
+      "failures": 0,
+      "claimed_by": "builder-1",
+      "lease_expires_at": null,
+      "strategy_switch_required": false
+    }
+  ],
+  "test_evidence": 2,
+  "reviews": 2,
+  "verification": 1,
+  "commits": 4,
+  "failed_test_evidence": 0,
+  "opencode_version": "2.6.4",
+  "model_selection": "user default; no override",
+  "installation": "official installer, complete isolated source snapshot, installed amps-agent",
+  "acceptance": {
+    "ok": true,
+    "checks": [
+      "strict active filtering",
+      "CSV quoting and Unicode",
+      "include archived",
+      "empty header",
+      "invalid JSON exit 2"
+    ]
+  },
+  "checks": {
+    "runtime_verify_ok": true,
+    "runtime_doctor_ok": true,
+    "git_clean": true,
+    "project_tests_passed": 273,
+    "example_tests_passed": 8,
+    "skill_validation_ok": true,
+    "workflow_smoke_ok": true
+  }
+}

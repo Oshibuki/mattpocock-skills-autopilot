@@ -1,0 +1,16 @@
+# Merge into ~/.codex/config.toml (or project config.toml).
+# Makes every shell command Codex runs carry AMPS_ROLE=agent so the AMPS
+# runtime refuses human-only commands from agent processes.
+[shell_environment_policy]
+inherit = "core"
+set = { AMPS_ROLE = "agent" }
+exclude = ["AMPS_HUMAN_TOKEN", "AMPS_IDENTITY_TOKEN", "AMPS_INSTALL_CODE"]
+
+# Codex 0.176+ hides skill descriptions in the initial skill list by default.
+# AMPS relies on implicit skill selection (autopilot, auto-*), so turn them on.
+[features]
+omit_skill_descriptions = false
+
+# Optional: keep the approval policy explicit for commands that touch the
+# network or paths outside the workspace.
+# approval_policy = "on-request"

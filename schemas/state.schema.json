@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amps.local/schemas/state.schema.json",
+  "title": "AMPS Execution State",
+  "description": "Deterministic execution state for one run. Authorization is deliberately absent: permissions live in authorizations.json and are never part of agent-writable state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project",
+    "goal",
+    "kind",
+    "phase",
+    "autonomy",
+    "status",
+    "plan",
+    "created_at",
+    "updated_at",
+    "phase_history",
+    "counters",
+    "budget",
+    "context"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "enum": ["1.0"] },
+    "run_id": { "type": "string", "minLength": 4 },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "root"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "root": { "type": "string", "minLength": 1 }
+      }
+    },
+    "goal": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": ["string", "null"],
+      "enum": ["research", "bug", "feature", "refactor", "large_project", null]
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["INIT", "CLASSIFY", "CLARIFY", "SPEC", "SLICE", "BUILD", "INTEGRATE", "RETRO", "DONE"]
+    },
+    "autonomy": { "type": "string", "enum": ["L0", "L1", "L2"] },
+    "status": { "type": "string", "enum": ["ACTIVE", "BLOCKED", "DONE", "ABORTED"] },
+    "plan": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "enum": ["INIT", "CLASSIFY", "CLARIFY", "SPEC", "SLICE", "BUILD", "INTEGRATE", "RETRO", "DONE"]
+      }
+    },
+    "created_at": { "type": "string", "minLength": 10 },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "next_action": { "type": ["string", "null"] },
+    "phase_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phase", "entered_at"],
+        "properties": {
+          "phase": { "type": "string" },
+          "entered_at": { "type": "string" },
+          "exited_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iterations", "total_failures"],
+      "properties": {
+        "iterations": { "type": "integer", "minimum": 0 },
+        "total_failures": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_iterations", "max_attempts_per_ticket", "max_total_failures", "circuit_open"],
+      "properties": {
+        "max_iterations": { "type": "integer", "minimum": 1 },
+        "max_attempts_per_ticket": { "type": "integer", "minimum": 1 },
+        "max_total_failures": { "type": "integer", "minimum": 1 },
+        "circuit_open": { "type": "boolean" },
+        "opened_reason": { "type": ["string", "null"] },
+        "opened_at": { "type": ["string", "null"] }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "since_reset", "choices"],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["continue", "fresh", "handoff", "subagent", "compact"]
+        },
+        "since_reset": { "type": "integer", "minimum": 0 },
+        "choices": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    }
+  }
+}

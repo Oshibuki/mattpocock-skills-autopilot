@@ -1,0 +1,29 @@
+---
+description: AMPS autonomous engineering runtime rules
+alwaysApply: true
+---
+
+# AMPS rules for this workspace
+
+This project uses the AMPS runtime (`.amps/`). It is the source of truth for
+run state, tickets, decisions, evidence and permissions.
+
+When you work autonomously on an engineering task:
+
+1. Start by reading the run: `amps --json status`, then `amps resume`. If there
+   is no run yet, do not run `amps init` yourself: ask the user (it is
+   human-only).
+2. Follow the `autopilot` skill and the phase adapter named by `amps route`.
+   Load the upstream Matt Pocock skill for the current phase before acting.
+3. Never run human-only commands: `amps resolve`, `amps authorize`,
+   `amps revoke`, `amps autonomy`, `amps breaker reset`, `amps ticket drop`,
+   `amps init`, `amps harness`. Never edit `.amps/authorizations.json`, `.amps/policy.json`,
+   `.amps/human-queue.json`, `.amps/events.jsonl`, `.amps/state.json`, `.amps/harness-config.json`.
+4. Claim tickets with `amps claim --agent <id>`; record real command evidence
+   with `amps evidence add --command ... --exit-code ...`; submit with
+   `amps submit`; get an independent review with `amps review` (never review
+   your own ticket).
+5. One-way doors and unclear acceptance go to `amps escalate` with a
+   recommendation; continue other tickets instead of waiting.
+6. If `amps` is not on PATH in this terminal, use the `amps-agent` wrapper
+   (it sets `AMPS_ROLE=agent`).

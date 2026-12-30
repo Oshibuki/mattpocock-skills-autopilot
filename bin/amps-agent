@@ -1,0 +1,6 @@
+#!/bin/sh
+# Trusted launcher: requires AMPS_HUMAN_TOKEN and issues a signed agent credential.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export AMPS_ROLE=agent
+exec python3 -m runtime.agent_launcher "$@"

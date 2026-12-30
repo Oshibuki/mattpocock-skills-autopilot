@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "project": "/tmp/amps-opencode-delivery-20261230/catalog-export",
+  "stages": [
+    {
+      "stage": "planning",
+      "actor": "coord-1",
+      "role": "coordinator",
+      "returncode": 0,
+      "duration_seconds": 269.32,
+      "event_count": 85
+    },
+    {
+      "stage": "build-T-001",
+      "actor": "builder-1",
+      "role": "builder",
+      "returncode": 0,
+      "duration_seconds": 222.11,
+      "event_count": 104
+    },
+    {
+      "stage": "build-T-001-resume-2",
+      "actor": "builder-1",
+      "role": "builder",
+      "returncode": 0,
+      "duration_seconds": 83.33,
+      "event_count": 42
+    },
+    {
+      "stage": "review-T-001",
+      "actor": "reviewer-1",
+      "role": "reviewer",
+      "returncode": 0,
+      "duration_seconds": 80.83,
+      "event_count": 36
+    },
+    {
+      "stage": "build-T-002",
+      "actor": "builder-1",
+      "role": "builder",
+      "returncode": 0,
+      "duration_seconds": 140.57,
+      "event_count": 60
+    },
+    {
+      "stage": "review-T-002",
+      "actor": "reviewer-1",
+      "role": "reviewer",
+      "returncode": 0,
+      "duration_seconds": 206.58,
+      "event_count": 48
+    },
+    {
+      "stage": "delivery",
+      "actor": "coord-1",
+      "role": "coordinator",
+      "returncode": 0,
+      "duration_seconds": 140.01,
+      "event_count": 57
+    },
+    {
+      "stage": "final-check",
+      "actor": "reviewer-1",
+      "role": "reviewer",
+      "returncode": 0,
+      "duration_seconds": 100.27,
+      "event_count": 27
+    }
+  ],
+  "phase": "DONE",
+  "tickets": [
+    {
+      "id": "T-001",
+      "title": "Implement export_rows and unit tests",
+      "status": "DONE",
+      "priority": 60,
+      "blocked_by": [],
+      "attempts": 1,
+      "failures": 0,
+      "claimed_by": "builder-1",
+      "lease_expires_at": null,
+      "strategy_switch_required": false
+    },
+    {
+      "id": "T-002",
+      "title": "Add module CLI and subprocess tests",
+      "status": "DONE",
+      "priority": 50,
+      "blocked_by": [
+        "T-001"
+      ],
+      "attempts": 1,
+      "failures": 0,
+      "claimed_by": "builder-1",
+      "lease_expires_at": null,
+      "strategy_switch_required": false
+    }
+  ],
+  "test_evidence": 5,
+  "reviews": 2,
+  "verification": 1,
+  "commits": 6,
+  "failed_test_evidence": 3,
+  "final_opencode_checks": {
+    "amps --json verify": true,
+    "amps --json doctor": true
+  },
+  "acceptance": {
+    "ok": true,
+    "checks": [
+      "strict active filtering",
+      "CSV quoting and Unicode",
+      "include archived",
+      "empty header",
+      "invalid JSON exit 2"
+    ]
+  },
+  "opencode_version": "2.6.4",
+  "model": "magpie/group/code-split",
+  "artifact_directory": "/tmp/amps-opencode-delivery-20261230"
+}

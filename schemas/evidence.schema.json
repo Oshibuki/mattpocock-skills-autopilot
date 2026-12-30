@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amps.local/schemas/evidence.schema.json",
+  "title": "AMPS Evidence Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "ticket_id",
+    "actor",
+    "status",
+    "command",
+    "exit_code",
+    "output_path",
+    "summary",
+    "created_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z]+-[0-9]{2,}$" },
+    "kind": { "type": "string", "enum": ["test", "review", "verification"] },
+    "ticket_id": { "type": ["string", "null"] },
+    "actor": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["pass", "fail", "invalidated"] },
+    "command": { "type": ["string", "array", "null"] },
+    "exit_code": { "type": ["integer", "null"] },
+    "output_path": { "type": ["string", "null"] },
+    "summary": { "type": "string" },
+    "created_at": { "type": "string" },
+    "epoch": { "type": ["integer", "null"], "minimum": 0 },
+    "evidence_type": { "type": "string", "enum": ["reported", "runtime_executed"] },
+    "submission_eligible": { "type": "boolean" },
+    "signature": { "type": ["string", "null"] },
+    "version": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "git_commit": { "type": ["string", "null"] },
+        "git_tree": { "type": ["string", "null"] },
+        "workspace_tree": { "type": ["string", "null"] },
+        "version_source": { "type": "string" },
+        "before_git_commit": { "type": ["string", "null"] },
+        "before_workspace_tree": { "type": ["string", "null"] }
+      }
+    },
+    "started_at": { "type": ["string", "null"] },
+    "finished_at": { "type": ["string", "null"] },
+    "duration_ms": { "type": ["integer", "null"] },
+    "stdout_hash": { "type": ["string", "null"] },
+    "stderr_hash": { "type": ["string", "null"] },
+    "gate_action": { "type": ["string", "null"] }
+  }
+}

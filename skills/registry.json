@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "upstream": {
+    "name": "mattpocock-skills",
+    "version": "1.3.2",
+    "path": "vendor/mattpocock-skills/skills",
+    "source": "https://github.com/mattpocock/skills"
+  },
+  "adapters": [
+    {
+      "name": "autopilot",
+      "kind": "orchestrator",
+      "phases": [
+        "INIT",
+        "CLASSIFY",
+        "CLARIFY",
+        "SPEC",
+        "SLICE",
+        "BUILD",
+        "INTEGRATE",
+        "RETRO",
+        "DONE"
+      ],
+      "upstream": [
+        "ask-matt",
+        "grilling",
+        "grill-with-docs",
+        "domain-modeling",
+        "research",
+        "to-spec",
+        "to-tickets",
+        "implement",
+        "tdd",
+        "diagnosing-bugs",
+        "code-review",
+        "retro",
+        "handoff",
+        "wayfinder"
+      ]
+    },
+    {
+      "name": "auto-clarify",
+      "kind": "phase-adapter",
+      "phase": "CLARIFY",
+      "upstream": ["grilling", "domain-modeling", "grill-with-docs", "research"]
+    },
+    {
+      "name": "auto-spec",
+      "kind": "phase-adapter",
+      "phase": "SPEC",
+      "upstream": ["to-spec", "codebase-design"]
+    },
+    {
+      "name": "auto-slice",
+      "kind": "phase-adapter",
+      "phase": "SLICE",
+      "upstream": ["to-tickets", "wayfinder"]
+    },
+    {
+      "name": "auto-build",
+      "kind": "phase-adapter",
+      "phase": "BUILD",
+      "upstream": ["implement", "tdd", "diagnosing-bugs", "implement-spec", "prototype", "codebase-design"]
+    },
+    {
+      "name": "auto-review",
+      "kind": "phase-adapter",
+      "phase": "INTEGRATE",
+      "upstream": ["code-review", "pr"]
+    },
+    {
+      "name": "auto-retro",
+      "kind": "phase-adapter",
+      "phase": "RETRO",
+      "upstream": ["retro", "handoff", "writing-for-agents"]
+    }
+  ]
+}

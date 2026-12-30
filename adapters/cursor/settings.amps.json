@@ -1,0 +1,22 @@
+{
+  "agent_rules": {
+    "wrapper": "amps-agent",
+    "human_only_commands": [
+      "amps init",
+      "amps resolve",
+      "amps authorize",
+      "amps revoke",
+      "amps autonomy",
+      "amps breaker reset",
+      "amps ticket drop",
+      "amps harness"
+    ],
+    "protected_files": [
+      ".amps/authorizations.json",
+      ".amps/policy.json",
+      ".amps/human-queue.json",
+      ".amps/events.jsonl",
+      ".amps/harness-config.json"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": [
+    {"action": "read", "resource": ".amps/trust/*", "effect": "deny"},
+    {"action": "edit", "resource": ".amps/*", "effect": "deny"},
+    {"action": "shell", "resource": "amps init*", "effect": "deny"},
+    {"action": "shell", "resource": "amps resolve *", "effect": "deny"},
+    {"action": "shell", "resource": "amps authorize *", "effect": "deny"},
+    {"action": "shell", "resource": "amps revoke *", "effect": "deny"},
+    {"action": "shell", "resource": "amps autonomy *", "effect": "deny"},
+    {"action": "shell", "resource": "amps breaker reset*", "effect": "deny"},
+    {"action": "shell", "resource": "amps agent register *", "effect": "deny"},
+    {"action": "shell", "resource": "amps identity issue *", "effect": "deny"},
+    {"action": "shell", "resource": "amps identity env*", "effect": "deny"},
+    {"action": "shell", "resource": "amps harness *", "effect": "deny"}
+  ]
+}
